@@ -1,0 +1,82 @@
+[
+ {
+  "at": [
+   41.63411,
+   41.65193
+  ],
+  "k": 4,
+  "h": 200,
+  "col": "#c9d2d6",
+  "why": "published height: Batumi Tower"
+ },
+ {
+  "at": [
+   41.6388,
+   41.65448
+  ],
+  "k": 4,
+  "h": 164,
+  "col": "#dfe3e2",
+  "why": "published height: Porta Batumi Tower"
+ },
+ {
+  "at": [
+   41.61617,
+   41.6417
+  ],
+  "k": 4,
+  "h": 132,
+  "col": "#d8d6cf",
+  "why": "published height: Alliance Palace"
+ },
+ {
+  "at": [
+   41.61674,
+   41.64108
+  ],
+  "k": 4,
+  "h": 130,
+  "col": "#e4e2dc",
+  "why": "published height: Orbi Sea Central"
+ },
+ {
+  "at": [
+   41.63031,
+   41.65092
+  ],
+  "k": 4,
+  "h": 118,
+  "col": "#dccba8",
+  "why": "published height: Sheraton"
+ },
+ {
+  "at": [
+   41.63766,
+   41.65362
+  ],
+  "k": 4,
+  "h": 73,
+  "col": "#8fb4c4",
+  "why": "published height: Radisson Blu"
+ },
+ {
+  "at": [
+   41.62598,
+   41.64932
+  ],
+  "k": 4,
+  "h": 75,
+  "col": "#e6dfd0",
+  "why": "floors counted from the map, guessed"
+ },
+ {
+  "at": [
+   41.62444,
+   41.64886
+  ],
+  "k": 4,
+  "h": 165,
+  "col": "#e2e4e2",
+  "why": "published height: Orbi Continental"
+ }
+]

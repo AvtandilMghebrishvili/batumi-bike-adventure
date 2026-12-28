@@ -1,0 +1,7 @@
+# Settings of Codex for this folder. Codex may write only here, asks before it leaves the folder, and may use the network (map data, free assets).
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true

@@ -1,0 +1,36 @@
+/* The new Boulevard: the Adjarabet Arena in its twisted ribbons, the Public Service Hall shaped like a bottle, the fountains of Ardagani Lake.
+   Places and the arena's outline come from the open map; heights are judged by eye. */
+import * as T from '../../lib/three.module.js';
+import { shared } from '../sky.js';
+import { Shape, solidMat, stone } from './peace.js';
+export const ids = ['arena', 'justice', 'ardagani'];
+export const clear = [[41.61512, 41.64109, 22], [41.61918, 41.63518, 70]];
+const TAU = Math.PI * 2; let moves = [];
+function arena(ctx) {
+  const [x, z] = ctx.ll(41.61918, 41.63518), y = ctx.W.h(x, z), A = 96, B = 76, a0 = -.20 + Math.PI / 2, P = (t, k, h, b = 0) => { const u = Math.cos(t) * (A * k + b), v = Math.sin(t) * (B * k + b); return [x + u * Math.cos(a0) + v * Math.sin(a0), y + h, z - u * Math.sin(a0) + v * Math.cos(a0)]; }, s = new Shape([x, y, z]);
+  // the bowl: stands inside, wall outside, a roof ring over them
+  const n = 72, ringq = (k0, h0, k1, h1, c, m, flip) => { s.as(c, m); for (let i = 0; i < n; i++) { const t = i / n * TAU, u = (i + 1) / n * TAU, q = [P(t, k0, h0), P(u, k0, h0), P(u, k1, h1), P(t, k1, h1)]; flip ? s.quad(...q) : s.quad(q[1], q[0], q[3], q[2]); } };
+  ringq(.95, -1, .95, 22, [.20, .22, .25], [-1, .4, .3, .12]); ringq(.62, 1.6, .74, 8, [.05, .14, .36], [-1, .7, 0, 0], true); ringq(.74, 8, .76, 10.6, [.5, .5, .5], stone('concrete'), true); ringq(.76, 10.6, .94, 21, [.07, .19, .46], [-1, .7, 0, 0], true); ringq(.70, 25.5, 1.0, 27.5, [.74, .75, .77], [-1, .5, .1, 0], true); ringq(1.0, 27.2, .70, 25.1, [.62, .63, .65], [-1, .6, .1, .25], true); ringq(1, 26, 1, 27.6, [.8, .81, .82], [-1, .4, .2, 0]);
+  // ribbons: tall blades leaning round the oval, each turned a little further
+  const N = 96, seg = 7; for (let i = 0; i < N; i++) { const t0 = i / N * TAU, sh = .5 + .5 * Math.sin(i / N * TAU * 3), c = [[.86, .87, .88], [.70, .77, .84], [.88, .88, .87]][i % 3]; s.as(c, [-1, .4, .15, .22]); let last = null; for (let j = 0; j <= seg; j++) { const h = j / seg, tw = t0 + (h - .5) * (.12 + .1 * sh), out = 2.6 + 3.2 * Math.sin(h * Math.PI) + 1.4 * sh * h, w = .020 + .014 * Math.sin(h * Math.PI + sh), e = [P(tw - w, 1, -.4 + h * 29, out + .8 * Math.cos(h * 5 + i)), P(tw + w, 1, -.4 + h * 29, out - .8 * Math.cos(h * 5 + i))]; if (last) { s.quad(last[1], last[0], e[0], e[1]); s.quad(last[0], last[1], e[1], e[0]); } last = e; } }
+  // the pitch
+  const c2 = document.createElement('canvas'); c2.width = 512; c2.height = 336; const g = c2.getContext('2d'); for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#3f7d35' : '#4b8c3e'; g.fillRect(i * 32, 0, 32, 336); } g.strokeStyle = '#eef3ea'; g.lineWidth = 2.4; g.strokeRect(14, 12, 484, 312); g.beginPath(); g.moveTo(256, 12); g.lineTo(256, 324); g.stroke(); g.beginPath(); g.arc(256, 168, 42, 0, 7); g.stroke(); for (const e of [0, 1]) { g.strokeRect(e ? 422 : 14, 76, 76, 184); g.strokeRect(e ? 473 : 14, 126, 25, 84); } const tx = new T.CanvasTexture(c2); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4; const p = new T.Mesh(new T.PlaneGeometry(112, 74).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: tx, roughness: .95 })); p.position.set(x, y + 1.3, z); p.rotation.y = a0; p.receiveShadow = true;
+  s.as([.10, .22, .10], [-1, 1, 0, 0]); { const m = s.v(P(0, 0, 1.2), [0, 1, 0]), b = s.n; for (let i = 0; i <= n; i++) s.v(P(i / n * TAU, .64, 1.2), [0, 1, 0]); for (let i = 0; i < n; i++) s.I.push(m, b + i + 1, b + i); } ctx.group.add(s.mesh(solidMat(ctx.tex)), p);
+  for (let i = 0; i < 40; i++) { const q = P(i / 40 * TAU, .94, 0); ctx.solids.push([q[0], q[2], 7]); } ctx.place('arena', x, z, y);
+}
+function justice(ctx) {
+  const [x, z] = ctx.ll(41.61512, 41.64109), y = ctx.W.h(x, z), s = new Shape([x, y, z]), prof = [[11.5, 0], [12, 4], [11.6, 12], [10.8, 26], [9.4, 40], [7.2, 52], [5.2, 60], [4.3, 66], [4.1, 78], [4.8, 80], [4.9, 84], [3.9, 85], [0, 85]], r = h => { let i = 0; while (i < prof.length - 2 && h > prof[i + 1][1]) i++; const a = prof[i], b = prof[i + 1]; return a[0] + (b[0] - a[0]) * (b[1] === a[1] ? 1 : (h - a[1]) / (b[1] - a[1])); };
+  s.as([.09, .16, .21], [-1, .12, .35, .35]); s.lathe(x, y, z, prof.map(([a, h]) => [Math.max(0, a - .25), h]), 40); s.as([.86, .87, .87], [-1, .45, .1, .08]); for (let h = 3.4; h < 79; h += 3.4) s.lathe(x, y + h, z, [[r(h), -.35], [r(h) + .28, -.3], [r(h) + .28, .4], [r(h), .45]], 40);
+  for (let k = 0; k < 7; k++) { const pts = []; for (let i = 0; i <= 30; i++) { const h = i / 30 * 79, a = k / 7 * TAU + h * .028; pts.push([x + Math.cos(a) * (r(h) + .3), y + h, z + Math.sin(a) * (r(h) + .3)]); } s.pipe(pts, .42, 6); } s.as([.8, .81, .81], [-1, .5, .1, 0]); s.lathe(x, y, z, [[21, -1], [21, .5], [20.6, .5], [20.4, 4.8], [21.8, 5], [21.8, 5.7], [11, 6.6]], 48); s.as([.08, .13, .16], [-1, .12, .3, .5]); s.lathe(x, y, z, [[20.65, .5], [20.5, 4.8]], 48); ctx.group.add(s.mesh(solidMat(ctx.tex))); ctx.solids.push([x, z, 21]); ctx.place('justice', x, z, y);
+}
+function fountains(ctx) { // a hundred jets in three rows that swell and sway to an unheard tune, coloured at night
+  const [x, z] = ctx.ll(41.61336, 41.64147), wy = (ctx.W.water || []).filter(w => !w.r).map(w => w.p[0]).filter(p => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > z !== p[j][1] > z && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }).sort((a, b) => a.length - b.length)[0]?.[0][2], y = wy ?? ctx.W.h(x, z); jets(ctx, x, z, y, 62); ctx.place('ardagani', x, z, y);
+}
+// jets over `len` metres, `size` times as high, the row turned by `turn`
+export function jets(ctx, x, z, y, len, size = 1, turn = 0) {
+  const N = 96, g = new T.CylinderGeometry(.05, .16, 1, 6, 1, true).translate(0, .5, 0), m = new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .62, roughness: .3, emissive: 0xffffff, emissiveIntensity: .15, depthWrite: false }), I = new T.InstancedMesh(g, m, N), M = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), s = new T.Vector3(), c = new T.Color(); I.frustumCulled = false;
+  const go = t => { const night = shared.uNight.value; for (let i = 0; i < N; i++) { const row = i % 3, k = (i / 3 | 0) / 31 - .5, h = row === 1 ? 7 + 9 * Math.max(0, Math.sin(t * .8 + k * 9)) ** 2 : 3 + 3 * (.5 + .5 * Math.sin(t * 1.3 + k * 14 + row)); q.setFromEuler(e.set((row - 1) * .35 * Math.sin(t * .6), 0, .4 * Math.sin(t * .9 + k * 5) * (row === 1 ? .4 : 1))); M.compose(v.set(x + k * len * Math.cos(turn), y, z - k * len * Math.sin(turn) + (row - 1) * 2.4 * size), q, s.set(1.4 * size, h * size, 1.4 * size)); I.setMatrixAt(i, M); I.setColorAt(i, night > .2 ? c.setHSL((t * .05 + k * .6 + row * .1 + 9) % 1, .75, .6) : c.setRGB(.9, .95, 1)); } I.instanceMatrix.needsUpdate = true; I.instanceColor.needsUpdate = true; m.emissiveIntensity = .15 + night * .35; }; go(0); ctx.group.add(I); let last = -9; moves.push((t, eye) => { if (eye && Math.hypot(eye.x - x, eye.z - z) > 1000 || t - last < .03 && t >= last) return; last = t; go(t); });
+
+}
+export function build(ctx) { moves = []; for (const f of [arena, justice, fountains]) try { f(ctx); } catch (e) { console.error('newshore', f.name, e); } }
+export function update(t, eye) { for (const m of moves) m(t, eye); }
